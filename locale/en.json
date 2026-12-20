@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session cost",
+    "description": "Estimates money instead of tokens: the composer's session pill becomes a yuan amount that includes the own usage of every local subagent descendant (a forked child's inherited history is not priced twice), and each finished assistant message gets a per-turn yuan badge at the end of its action row (still current-Session only). Both open a breakdown of cached input, uncached input, cache-write and output tokens at DeepSeek Flash list prices, with off-peak rates selected by default. The dialog's Off-peak price (half) switch toggles peak/off-peak and is stored in this browser. This is an estimate, not a bill: one price table covers every model, and peak/off-peak is a manual switch. The shipped per-turn 用量 x tok label cannot be replaced through a slot without removing other turn-tail features, so it stays; setting Settings → General → Performance & usage to Compact hides it. Disabling the plugin restores the original composer pill."
+  }
+}

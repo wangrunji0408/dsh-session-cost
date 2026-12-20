@@ -1,0 +1,44 @@
+{
+  "name": "@local/session-cost",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Replaces the composer's token-usage pill with an estimated session cost in yuan, including local subagent usage.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangrunji0408/dsh-session-cost.git"
+  },
+  "homepage": "https://github.com/wangrunji0408/dsh-session-cost#readme",
+  "bugs": {
+    "url": "https://github.com/wangrunji0408/dsh-session-cost/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  }
+}
