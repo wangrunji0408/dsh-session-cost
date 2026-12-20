@@ -64,7 +64,7 @@ const stateSchema = {
     if (value.last === null) {
       return { inheritedEventCount: value.inheritedEventCount, totals, last: null }
     }
-    if (value.last === undefined || value.last === null || typeof value.last !== 'object') {
+    if (value.last === undefined || typeof value.last !== 'object') {
       throw new TypeError('session-cost: invalid last usage')
     }
     if (!isCount(value.last.turn) || !isCount(value.last.step)) {

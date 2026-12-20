@@ -165,6 +165,10 @@ window.__ModuleLoader__.load({
       return String(value);
     }
 
+    function ratesFor(mode) {
+      return mode === 'offPeak' ? PRICING.offPeak : PRICING.peak;
+    }
+
     function readPriceMode() {
       try {
         return window.localStorage.getItem(PRICE_MODE_KEY) === 'peak' ? 'peak' : 'offPeak';
@@ -391,7 +395,7 @@ window.__ModuleLoader__.load({
         };
       }, [open]);
 
-      const snapshot = usage == null ? null : parts(usage, mode === 'offPeak' ? PRICING.offPeak : PRICING.peak);
+      const snapshot = usage == null ? null : parts(usage, ratesFor(mode));
       return {
         mode,
         toggleMode,
@@ -510,13 +514,18 @@ window.__ModuleLoader__.load({
       const descendants = collectSubagentUsage(sessionId, projections);
       const cost = useCostPopover(addUsage(usage, descendants.usage));
 
+      // Fill projections for children that have never been opened. A store
+      // already marked ready by an older plugin build can still lack the new
+      // key; refreshing the Session list heals that summary without a reload.
       const incompleteIds = descendants.ids.filter((id) => {
         const state = projections[id]?.state;
         return state !== 'ready' && state !== 'error' && state !== 'migration-required';
       });
       const incompleteKey = incompleteIds.join('\n');
       React.useEffect(() => {
-        for (const id of incompleteIds) void refreshProjections(id);
+        for (const id of incompleteIds) {
+          void refreshProjections(id).catch(() => undefined);
+        }
       }, [incompleteKey]);
 
       const staleIds = descendants.ids.filter((id) => {
@@ -526,7 +535,7 @@ window.__ModuleLoader__.load({
       });
       const staleKey = staleIds.join('\n');
       React.useEffect(() => {
-        if (staleKey !== '') void refreshSessionList();
+        if (staleKey !== '') void refreshSessionList().catch(() => undefined);
       }, [staleKey]);
 
       if (cost.snapshot === null || cost.snapshot.totalTokens === 0) return null;
@@ -534,7 +543,7 @@ window.__ModuleLoader__.load({
       const amount = formatMoney(cost.snapshot.cost);
       const subagentSnapshot = parts(
         descendants.usage,
-        cost.mode === 'offPeak' ? PRICING.offPeak : PRICING.peak,
+        ratesFor(cost.mode),
       );
       const subagentCount = descendants.includedCount;
       const subagentUnavailableCount = descendants.missingCount;

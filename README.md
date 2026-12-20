@@ -14,11 +14,11 @@ Requires DSH `^0.3.0-rc.2` (tested with `0.3.0-rc.4`).
 Install the packaged bundle into a DSH profile:
 
 ```sh
-dsh plugin --profile <profile> add ./local-session-cost-1.2.0.tgz
+dsh plugin --profile <profile> add ./local-session-cost-1.2.1.tgz
 ```
 
 The tarball is attached to the
-[v1.2.0 release](https://github.com/wangrunji0408/dsh-session-cost/releases/tag/v1.2.0).
+[v1.2.1 release](https://github.com/wangrunji0408/dsh-session-cost/releases/tag/v1.2.1).
 To work from a checkout instead:
 
 ```sh
@@ -75,10 +75,10 @@ tokens, 2026-12):
 | Peak | ¥0.04 | ¥2 | ¥8 |
 | Off-peak | ¥0.02 | ¥1 | ¥4 |
 
-**Off-peak is the default.** The dialog's **按闲时价（半价）** switch toggles
-between the two tables; the current choice is stored in this browser under
-`dsh.sessionCost.priceMode` (`offPeak` or `peak`) and shared by every badge on
-the page.
+**Off-peak is the default.** The dialog's **按闲时价（半价）** /
+**Off-peak price (half)** switch toggles between the two tables; the current
+choice is stored in this browser under `dsh.sessionCost.priceMode` (`offPeak`
+or `peak`) and shared by every badge on the page.
 
 To use another model or a proxy's rates, edit the `PRICING` object at the top of
 `client.js` and reload the page. The token projections are aggregated, so one
